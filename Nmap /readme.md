@@ -1,5 +1,3 @@
-[README (3).md](https://github.com/user-attachments/files/36886316/README.3.md)
-
 # 🔍 Nmap Practicals
 
 Scans I practised in my own lab.

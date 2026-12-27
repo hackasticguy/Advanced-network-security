@@ -1,0 +1,95 @@
+goal of network scanning 
+
+
+1. host discovery == identify ip address and check ip is active or not 
+
+2. open ports    == check how many ports open and which one ports is one like port 80 is open 
+
+3. acitve serices == check which services running on that port  like https 
+
+4. software version == check which software use for that services also check version like aparche 
+
+5. os version      == check operating system which one is using by system 
+
+
+nmap commands for network scanning 
+
+
+
+>>>  nmap 192.168.56.XXX -sT -p 1-65535 -v     ## using for tcp scan with verbose also mention -p (port) 1 to 65535 means scan all ports 
+
+>>>  nmap 192.168.56.XXX -sS -p 1-35535 -v     ## using for syn scan with verbose 
+
+>>>  nmap 192.168.56.XXX -sT -p 80 -sV         ## using for tcp scan with checking  port services software verison 
+
+>>>  nmap 192.168.56.XXX -sT -p 80 -sV -O      ## using for tcp scan with checking ports services software verison also its operating system 
+
+>>>  nmap 192.168.56.XXX -sT -p 80 -sC -O -sV  ## using for tcp scan with checking port serices software version ,os type  and run nmap script for more info
+                                                    about services and its automated script of nmap 
+
+>>> nmap 192.168.56.XXX -sT p 80 -sC -oX netscan.xml  ## store all information as output find by nmap script store in xml file in hexaa form output 
+
+>>> xsltcproc netscan.xml -o netscan.html      ## using tool xsltcproc we can convert xml into html 
+
+>>> nmap 192.168.56.XXX -p 21 --script=ftp*    ## using manually script for port scanning 
+
+>>> nmap 192.168.56.XXX -p- -Pn               ## scanning port without ping machine 
+
+>>> ping 192.168.56.XXX -s 1200                ## ping with modifie packet size is 1200 using for check max buffer size packet of machine its helps in dos 
+                                                     attack
+                                                     
+>>> ping 192.168.56.XXX -M do -s 1200        ## when we send big packet machine break it fragmet to avoid that use -M do flag to force buffer size
+
+>>> nmap 192.168.56.XXX -sn -v                ## No port scan to by pass firewall and chhose victim
+
+>>> nmap 192.168.56.XXX -A                  ## using aggresive scan in which include goal of network scanning 
+
+>>> nmap 192.168.56.XXX -sX                ## xmas scan if port close then send RST flag if open then no response 
+
+>>> nmap 192.168.56.X/24 --randomize-hosts -p  ## random scan on different differnt machine or ip to reduce time of spend of scannnig 
+
+>>>  nmap 192.168.56.XXX -D RND:10          ## decoy scan in which scan its create fake ip and those ip also scan vitctim from this victim can,t 
+                                                  identify real attacker ip 
+
+>>>  nmap -S 192.168.1.X(router ip ) 192.168.56.XXX ## using ip spoofing we won,t use own ip to send packet and send through another machine ip 
+                                                                      but we should have access of that machine 
+                                                                      
+>>>  nmap --spoof-mac apple 192.168.56.XXX        ## using mac spoofing if our ip is block by firewall then we can change our mac addrees of device 
+                                                      to by pass firewall 
+                                            
+>>>  nmap --source-port 53 192.168.56.XXX -v   ## using source port function we can change our port to which show as diffrent port to firewall 
+
+>>>  nmap 192.168.56.XXX -F -v                ## using fast scan to send less packet and scan less port randomly its lead less chance of block by firewall 
+
+
+>>>  nmap 192.168.56.XXX -sN -v              ## Null scan in which close port send RST flag and its reduce probablity of block by firewall
+
+>>>  nmap 192.168.56.XXX -f -v               ## using packet size modification we can fragment of packet for firewall can,t detect as malicious packet 
+
+>>>  nmap 192.168.56.XXX --mtu=24             ## to maximuim tranmission unit ki size ko define karne ke liye liye 
+
+>>>  nmap 192.168.56.XXX --data-length 24    ## to add on size in packet 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
